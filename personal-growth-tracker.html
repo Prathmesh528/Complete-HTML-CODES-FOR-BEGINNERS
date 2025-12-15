@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Personal Growth Tracker</title>
+
+<style>
+:root {
+  --neon: #00f5ff;
+  --green: #00ff9d;
+  --bg: #050b14;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0f2027, var(--bg));
+  color: white;
+  padding: 30px;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 3rem;
+  color: var(--neon);
+  text-shadow: 0 0 20px var(--neon);
+}
+
+header p {
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* GRID */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,245,255,0.3);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 0 25px rgba(0,245,255,0.15);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card h2 {
+  color: var(--neon);
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 5px;
+}
+
+/* COUNT */
+.count {
+  font-size: 48px;
+  text-align: center;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+/* LIST */
+ul {
+  list-style: none;
+}
+
+li {
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+  color: #ddd;
+}
+
+/* TIMELINE */
+.timeline li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline li::before {
+  content: "●";
+  color: var(--neon);
+  position: absolute;
+  left: 0;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 40px;
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚀 Personal Growth Tracker</h1>
+  <p>Track your skills, progress & future technologies</p>
+</header>
+
+<div class="dashboard">
+
+  <!-- SKILLS DEVELOPED -->
+  <div class="card">
+    <h2>Skills Developed</h2>
+    <div class="count">12</div> <!-- Update manually -->
+    <ul>
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript Basics</li>
+      <li>Python Programming</li>
+      <li>Data Structures</li>
+      <li>SQL</li>
+    </ul>
+  </div>
+
+  <!-- CURRENT SKILLS -->
+  <div class="card">
+    <h2>Currently Working On</h2>
+    <ul>
+      <li>React.js</li>
+      <li>Advanced JavaScript</li>
+      <li>Machine Learning</li>
+      <li>System Design</li>
+    </ul>
+  </div>
+
+  <!-- FUTURE TECH -->
+  <div class="card">
+    <h2>Future Technologies</h2>
+    <ul>
+      <li>Deep Learning</li>
+      <li>AI for Healthcare</li>
+      <li>Blockchain</li>
+      <li>Cloud Computing (AWS)</li>
+      <li>Cybersecurity</li>
+    </ul>
+  </div>
+
+  <!-- TRACK RECORD -->
+  <div class="card">
+    <h2>Growth Timeline</h2>
+    <ul class="timeline">
+      <li>2023 – Learned HTML & CSS</li>
+      <li>2024 – Built Python projects</li>
+      <li>2024 – Studied Data Structures</li>
+      <li>2025 – Working on AI-based projects</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 | Futuristic Personal Growth Dashboard
+</footer>
+
+</body>
+</html>
