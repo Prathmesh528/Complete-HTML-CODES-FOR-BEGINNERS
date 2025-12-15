@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FinancePro | Smart Finance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #0a3d62;
+            color: white;
+            padding: 15px 30px;
+            text-align: center;
+        }
+
+        nav {
+            background: #1e3799;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background: #4a69bd;
+        }
+
+        .container {
+            padding: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #0a3d62;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #1e3799;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #4a69bd;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            color: green;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #0a3d62;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FinancePro</h1>
+    <p>Your Smart Financial Partner</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#emi">EMI Calculator</a>
+    <a href="#savings">Savings</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+    <!-- HOME -->
+    <div class="card" id="home">
+        <h2>Welcome to FinancePro</h2>
+        <p>
+            FinancePro helps you calculate loans, savings, and manage your financial goals
+            using simple interactive tools.
+        </p>
+    </div>
+
+    <!-- EMI CALCULATOR -->
+    <div class="card" id="emi">
+        <h2>Loan EMI Calculator</h2>
+
+        <label>Loan Amount (₹)</label>
+        <input type="number" id="loanAmount">
+
+        <label>Annual Interest Rate (%)</label>
+        <input type="number" id="interestRate">
+
+        <label>Loan Tenure (Years)</label>
+        <input type="number" id="loanTenure">
+
+        <button onclick="calculateEMI()">Calculate EMI</button>
+
+        <div class="result" id="emiResult"></div>
+    </div>
+
+    <!-- SAVINGS CALCULATOR -->
+    <div class="card" id="savings">
+        <h2>Savings Calculator</h2>
+
+        <label>Monthly Saving (₹)</label>
+        <input type="number" id="monthlySaving">
+
+        <label>Number of Months</label>
+        <input type="number" id="months">
+
+        <button onclick="calculateSavings()">Calculate Savings</button>
+
+        <div class="result" id="savingsResult"></div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: prathmeshdhawale37@gmail.com</p>
+        <p>Phone: +91 7776889201</p>
+    </div>
+
+</div>
+
+<footer>
+    © 2025 FinancePro | All Rights Reserved
+</footer>
+
+<script>
+    function calculateEMI() {
+        let P = document.getElementById("loanAmount").value;
+        let R = document.getElementById("interestRate").value / 12 / 100;
+        let N = document.getElementById("loanTenure").value * 12;
+
+        if (P && R && N) {
+            let EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+            document.getElementById("emiResult").innerText =
+                "Monthly EMI: ₹" + EMI.toFixed(2);
+        } else {
+            document.getElementById("emiResult").innerText =
+                "Please enter all values.";
+        }
+    }
+
+    function calculateSavings() {
+        let monthly = document.getElementById("monthlySaving").value;
+        let months = document.getElementById("months").value;
+
+        if (monthly && months) {
+            let total = monthly * months;
+            document.getElementById("savingsResult").innerText =
+                "Total Savings: ₹" + total.toFixed(2);
+        } else {
+            document.getElementById("savingsResult").innerText =
+                "Please enter all values.";
+        }
+    }
+</script>
+
+</body>
+</html>
